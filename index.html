@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EdgeOne Pages 一键部署演示</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --card: rgba(255, 255, 255, 0.06);
+    --line: rgba(255, 255, 255, 0.12);
+    --text: #eef2ff;
+    --sub: #9aa7c7;
+    --accent: #4f8cff;
+    --accent2: #22d3ee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 500px at 15% -10%, rgba(79, 140, 255, 0.28), transparent 60%),
+      radial-gradient(800px 500px at 90% 10%, rgba(34, 211, 238, 0.18), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+  .wrap { width: 100%; max-width: 920px; }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #bfe9ff;
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    background: rgba(34, 211, 238, 0.08);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18); }
+  h1 {
+    font-size: clamp(32px, 5.4vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+  h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lead {
+    margin-top: 18px;
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--sub);
+    max-width: 620px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 44px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 20px;
+    backdrop-filter: blur(8px);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(79, 140, 255, 0.55); }
+  .card .ico {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, rgba(79, 140, 255, 0.28), rgba(34, 211, 238, 0.2));
+    margin-bottom: 14px;
+    font-size: 18px;
+  }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 13px; line-height: 1.65; color: var(--sub); }
+  .foot {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--sub);
+  }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    color: #cfe0ff;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--line);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="badge"><span class="dot"></span>已部署到 EdgeOne 边缘网络</div>
+    <h1>EdgeOne Pages<br><span>一键部署演示</span></h1>
+    <p class="lead">这是一个用于验证部署链路的示例页面。把内容替换成你自己的项目后，推送到 Git 主干分支即可自动构建与发布。</p>
+
+    <section class="grid">
+      <article class="card">
+        <div class="ico">⚡</div>
+        <h3>全球边缘加速</h3>
+        <p>基于 EdgeOne 3200+ 边缘节点分发，静态资源就近命中，访问延迟更低。</p>
+      </article>
+      <article class="card">
+        <div class="ico">🔒</div>
+        <h3>免费 HTTPS</h3>
+        <p>绑定自定义域名后自动签发并托管免费 SSL 证书，支持强制 HTTPS 跳转。</p>
+      </article>
+      <article class="card">
+        <div class="ico">🔁</div>
+        <h3>Git 自动部署</h3>
+        <p>关联 GitHub / Gitee / GitLab 仓库，推送主干分支自动触发构建与发布。</p>
+      </article>
+      <article class="card">
+        <div class="ico">🧩</div>
+        <h3>边缘函数扩展</h3>
+        <p>目录即路由，用 Edge Functions 与 Cloud Functions 为站点补充动态接口。</p>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <span>纯静态单文件页面 · 零依赖 · 由 EdgeOne Makers CLI 部署</span>
+      <code>makers deploy</code>
+    </footer>
+  </main>
+</body>
+</html>
